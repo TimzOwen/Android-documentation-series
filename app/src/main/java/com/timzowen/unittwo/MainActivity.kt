@@ -63,6 +63,29 @@ class MainActivity : ComponentActivity() {
 
 @Preview(showBackground = true)
 @Composable
+fun ArtSpaceAppPreview() {
+    UnitTwoTheme {
+        ArtSpaceApp()
+    }
+}
+
+@Preview(showBackground = true, widthDp = 800, heightDp = 1280)
+@Composable
+fun ArtSpaceAppTabletPreview() {
+    UnitTwoTheme {
+        ArtSpaceApp()
+    }
+}
+
+@Preview(showBackground = true, widthDp = 1280, heightDp = 800)
+@Composable
+fun ArtSpaceAppLandscapePreview() {
+    UnitTwoTheme {
+        ArtSpaceApp()
+    }
+}
+
+@Composable
 fun ArtSpaceApp(modifier: Modifier = Modifier) {
 
     var currentArt by remember { mutableStateOf(1) }
@@ -142,34 +165,39 @@ fun ArtSpace(
     onNextArt: () -> Unit
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
-            .widthIn(max = 500.dp)
-            .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ArtImageComponent(
-            modifier = Modifier.padding(top = 100.dp),
-            artImage = artImage
-        )
+        Column(
+            modifier = Modifier
+                .widthIn(max = 500.dp)
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            ArtImageComponent(
+                modifier = Modifier.padding(top = 100.dp),
+                artImage = artImage
+            )
 
-        Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        ArtDetailsComponent(
-            modifier = Modifier.padding(bottom = 40.dp),
-            artDescription = artTitle,
-            artAuthor = artAuthor,
-            artYearOfMake = artYearOfMake
-        )
+            ArtDetailsComponent(
+                modifier = Modifier.padding(bottom = 40.dp),
+                artDescription = artTitle,
+                artAuthor = artAuthor,
+                artYearOfMake = artYearOfMake
+            )
 
-        ArtControlsComponent(
-            modifier = Modifier.padding(bottom = 40.dp),
-            onPreviousArt = onPreviousArt,
-            onNextArt = onNextArt
-        )
+            ArtControlsComponent(
+                modifier = Modifier.padding(bottom = 40.dp),
+                onPreviousArt = onPreviousArt,
+                onNextArt = onNextArt
+            )
+        }
     }
 }
 
